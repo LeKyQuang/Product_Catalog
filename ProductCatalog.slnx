@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ProductCatalog.Core/ProductCatalog.Core.csproj" />
+  <Project Path="ProductCatalog.Data/ProductCatalog.Data.csproj" Id="a1c5f97e-5111-4718-a761-24d2931bd283" />
+  <Project Path="ProductCatalog.Desktop/ProductCatalog.Desktop.csproj" />
+</Solution>
