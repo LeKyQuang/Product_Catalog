@@ -1,4 +1,3 @@
-
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -24,7 +23,7 @@ namespace ProductCatalog.Data
 
         public void Disconnect()
         {
-            if(_connection != null && _connection.State != ConnectionState.Closed)
+            if (_connection != null && _connection.State != ConnectionState.Closed)
             {
                 _connection.Close();
             }
@@ -32,12 +31,17 @@ namespace ProductCatalog.Data
 
         public DataTable Select(string query, params SqlParameter[] parameters)
         {
+            return Select(query, CommandType.Text, parameters);
+        }
+
+        public DataTable Select(string query, CommandType commandType, params SqlParameter[] parameters)
+        {
             DataTable dataTable = new DataTable();
             try
             {
                 Connect();
                 using SqlCommand command = _connection!.CreateCommand();
-                command.CommandType = CommandType.Text;
+                command.CommandType = commandType;
                 command.CommandText = query;
 
                 if (parameters != null && parameters.Length > 0)
@@ -57,12 +61,17 @@ namespace ProductCatalog.Data
 
         public int ExecuteNonQuery(string query, params SqlParameter[] parameters)
         {
+            return ExecuteNonQuery(query, CommandType.Text, parameters);
+        }
+
+        public int ExecuteNonQuery(string query, CommandType commandType, params SqlParameter[] parameters)
+        {
             int affectedRows = 0;
             try
             {
                 Connect();
                 using SqlCommand command = _connection!.CreateCommand();
-                command.CommandType = CommandType.Text;
+                command.CommandType = commandType;
                 command.CommandText = query;
 
                 if (parameters != null && parameters.Length > 0)
@@ -79,7 +88,4 @@ namespace ProductCatalog.Data
             return affectedRows;
         }
     }
-
-    
-
 }

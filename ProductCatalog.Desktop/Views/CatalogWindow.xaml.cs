@@ -94,7 +94,7 @@ namespace ProductCatalog.Desktop.Views
                 return;
             }
 
-            var warning = MessageBox.Show($"Bạn có chắc chắn muốn xóa sản phẩm [{tb_Name.Text.Trim()}]này không ?", "Cảnh báo", MessageBoxButton.OKCancel, MessageBoxImage.Asterisk);
+            var warning = MessageBox.Show($"Bạn có chắc chắn muốn xóa sản phẩm [{tb_Name.Text.Trim()}] không ?", "Cảnh báo", MessageBoxButton.OKCancel, MessageBoxImage.Asterisk);
             if(warning != MessageBoxResult.OK)
             {
                 return;
