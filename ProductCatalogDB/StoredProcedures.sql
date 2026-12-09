@@ -64,3 +64,7 @@ BEGIN
     WHERE Id = @Id
 END
 GO
+
+USE ProductCatalogDB;
+SELECT * FROM sys.tables; -- Xem tên bảng thật dưới DB là Products hay Product
+EXEC sp_helptext 'sp_GetAllProducts'; -- Xem nội dung thật đang lưu trong DB
